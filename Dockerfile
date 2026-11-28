@@ -245,7 +245,7 @@ RUN cd /tmp/ext-lock \
     && npm ci --ignore-scripts \
     && mkdir -p /opt/pi-extensions/npm \
     && cp -a node_modules /opt/pi-extensions/npm/node_modules \
-    && jq '{"pi-web-access": .dependencies["pi-web-access"], "pi-hermes-memory": .dependencies["pi-hermes-memory"], "pi-lean-ctx": .dependencies["pi-lean-ctx"]}' package.json > /opt/pi-extensions/npm/manifest.json \
+    && jq '{"pi-web-access": .dependencies["pi-web-access"], "pi-hermes-memory": .dependencies["pi-hermes-memory"], "pi-image-slim": .dependencies["pi-image-slim"], "pi-lean-ctx": .dependencies["pi-lean-ctx"]}' package.json > /opt/pi-extensions/npm/manifest.json \
     && rm -rf /tmp/ext-lock
 
 # lean-ctx native binary — pinned GitHub release, sha256-verified. The

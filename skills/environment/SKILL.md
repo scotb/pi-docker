@@ -1,7 +1,7 @@
 ---
 name: "environment"
 description: "How the pi-sandbox container is constructed and operated: image owns code, volume owns state; baked vs staging area vs drafting area; pinning, rebuild, rollback, skill promotion, `--dev`, volume recovery. Use when asked how the environment is built, where something lives, how to update it, or when a skill/extension seems to have vanished."
-version: 1.0.10
+version: 1.0.11
 created: "2026-10-19"
 updated: "2026-11-15"
 ---
@@ -27,6 +27,7 @@ Use when asked how this environment is constructed, where something lives (skill
 
 **Volume `pi-state` (`~/.pi`, volume-owned):**
 - `agent/extensions/` — installed extensions (reinstalled from staging on every start)
+- `agent/pi-image-slim.json` — pi-image-slim config (compresses tool images to WebP; `strip:true` replaces old images in the outbound payload with placeholder + path + caption); seeded by the entrypoint on a fresh volume
 - `agent/skills/` — installed skills (reinstalled from staging on every start; ephemeral)
 - `agent/pi-hermes-memory/` — **drafting area** (`skills/` is where `skill_manage` writes new global skills) + cross-session memory store + `notes/` — **durable cross-instance notes**: hand-off briefs passed between sessions/instances as `notes/YYYY-MM-DD-<topic>.md` (volume-owned, survives rebuilds; e.g. a worker instance leaves a root-cause note for the pi-docker fix session)
 - `agent/projects-memory/` — per-project memory

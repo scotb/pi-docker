@@ -70,10 +70,26 @@ echo "pi-subagents installed from $PS_SRC @ $PS_SHA"
 NPM_BAKED="/opt/pi-extensions/npm"
 rm -rf "$EXT_DIR/node_modules"
 cp -a "$NPM_BAKED/node_modules" "$EXT_DIR/node_modules"
-for pkg in pi-web-access pi-hermes-memory; do
+for pkg in pi-web-access pi-hermes-memory pi-image-slim; do
     rm -rf "$EXT_DIR/$pkg"
     cp -a "$NPM_BAKED/node_modules/$pkg" "$EXT_DIR/$pkg"
 done
+# pi-image-slim: seed the default config on a fresh volume (volume-owned
+# state; never overwrites an existing file). strip:true + maxKeptImages
+# bound the images re-sent with every request — on the local llama.cpp
+# backend every image in the prompt is re-encoded per request, so
+# unbounded image history makes each turn cost minutes.
+if [ ! -f "$(dirname "$EXT_DIR")/pi-image-slim.json" ]; then
+    cat > "$(dirname "$EXT_DIR")/pi-image-slim.json" <<'EOF'
+{
+  "maxEdge": 1280,
+  "quality": 75,
+  "strip": true,
+  "keepTurns": 2,
+  "maxKeptImages": 6
+}
+EOF
+fi
 # pi-lean-ctx: save-restore install (ADR-0002). This extension writes host
 # state (config.json, mcp-schema-cache.json) INSIDE its own install directory
 # — the path is hardcoded — so the state files are moved aside, the

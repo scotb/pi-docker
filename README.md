@@ -42,8 +42,8 @@ The Dockerfile **refuses to build** with empty extension hashes, so a plain
 | `TDD_LEDGER_SHA` | _(auto: this repo's HEAD via build.sh)_ | Provenance pin for the vendored tdd-ledger extension |
 | `GIT_USER_NAME` / `GIT_USER_EMAIL` | _(empty)_ | Local-only git identity for in-container commits |
 
-> The three upstream npm extensions (`pi-web-access`, `pi-hermes-memory`,
-> `pi-lean-ctx`) are pinned by the committed `extensions/extension-lock` lockfile,
+> The four upstream npm extensions (`pi-web-access`, `pi-hermes-memory`,
+> `pi-image-slim`, `pi-lean-ctx`) are pinned by the committed `extensions/extension-lock` lockfile,
 > not by build args — bump the version in `extensions/extension-lock/package.json`,
 > regenerate the lockfile, rebuild (ADR-0002).
 
@@ -202,6 +202,7 @@ entrypoint at every container start, with a provenance line echoed at startup:
 |---|---|---|
 | `pi-web-access` | lockfile (`extensions/extension-lock`) | Web search/fetch tools; provider keys from environment; cache in `~/.pi/agent/web-search-cache` |
 | `pi-hermes-memory` | lockfile | Cross-session memory; state in `~/.pi/agent/pi-hermes-memory/` + `~/.pi/agent/projects-memory/`; config in `~/.pi/agent/hermes-memory-config.json` |
+| `pi-image-slim` | lockfile | Compresses tool-returned images to WebP and strips old images from the outbound payload (placeholder + path + caption); config `~/.pi/agent/pi-image-slim.json`, seeded on fresh volumes |
 | `pi-lean-ctx` | lockfile + pinned binary `v3.11.4` (sha256-verified) | `ctx_*` tools + MCP bridge; **save-restore install** — it writes state (`config.json`, `mcp-schema-cache.json`) inside its own install dir, so the entrypoint moves them aside, replaces the dir, restores them; seeds the default `config.json` (baked binary) on a fresh volume; data dir `~/.pi/lean-ctx` |
 | `tdd-ledger` | local file (`extensions/tdd-ledger/`) | No upstream — this repo is the source of truth; ledger in `~/.pi/tdd-ledger` |
 
