@@ -137,7 +137,7 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright-browsers
 # PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1: the npm package's postinstall would
 # otherwise download Chromium a second time to the default cache; the
 # explicit `playwright install` below places it in $PLAYWRIGHT_BROWSERS_PATH.
-RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g playwright@1.65.1 \
+RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g playwright@1.65.2 \
     && playwright install --with-deps chromium \
     && NODE_PATH="$(npm root -g)" node -e "require('playwright'); console.log('playwright resolvable: OK')"
 # Make the globally installed playwright package resolvable via
@@ -250,8 +250,8 @@ RUN cd /tmp/ext-lock \
 
 # lean-ctx native binary — pinned GitHub release, sha256-verified. The
 # extension and the binary share the same versioning scheme.
-ARG LEAN_CTX_BIN_VERSION=v3.12.8
-ARG LEAN_CTX_BIN_SHA256=b41db28384b5182e3d12b8326271b86a8c025534bd48ac8729f94f5d80728f1d
+ARG LEAN_CTX_BIN_VERSION=v3.12.13
+ARG LEAN_CTX_BIN_SHA256=252352ac1515125176e0adb327dbdf998d37ad13a1ed1eadb5830dec4b84ba6e
 RUN curl -fsSL -o /tmp/lean-ctx.tar.gz \
         "https://github.com/yvgude/lean-ctx/releases/download/${LEAN_CTX_BIN_VERSION}/lean-ctx-x86_64-unknown-linux-gnu.tar.gz" \
     && echo "${LEAN_CTX_BIN_SHA256}  /tmp/lean-ctx.tar.gz" | sha256sum -c - \
@@ -282,8 +282,8 @@ RUN curl -fsSL -o /tmp/photocraft.tar.gz \
 # (ArtCraft family): tool discovery (`tools`), one-shot runs (`run` with
 # key=value args, JSON `--script`, `--root` scoping), and an MCP stdio
 # server (`mcp --root`). Same layout as PhotoCraft; only the CLI is baked.
-ARG PDFCRAFT_VERSION=v0.22.0
-ARG PDFCRAFT_SHA256=a8993f9ee96e87accecf90af4226ff60a84b9e1787ae9fd8fa48ffe1396bc35e
+ARG PDFCRAFT_VERSION=v0.23.2
+ARG PDFCRAFT_SHA256=82285d45bd9ca450ac4531328d45bb25f1a6063ce9a8ef3e80ca76578ea4857e
 RUN curl -fsSL -o /tmp/pdfcraft.tar.gz \
         "https://github.com/storytold/pdfcraft/releases/download/${PDFCRAFT_VERSION}/pdfcraft-${PDFCRAFT_VERSION#v}-linux-x86_64.tar.gz" \
     && echo "${PDFCRAFT_SHA256}  /tmp/pdfcraft.tar.gz" | sha256sum -c - \
